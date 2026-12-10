@@ -1,43 +1,26 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#17243a">
-  <title>Моё обучение</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 22px; background: #f1f4f9; color: #17243a; font-family: Arial, sans-serif; }
-    .app { max-width: 500px; margin: 25px auto; padding: 24px; background: white; border-radius: 20px; box-shadow: 0 5px 25px #00000012; }
-    h1 { margin-top: 0; }
-    p { line-height: 1.5; color: #596579; }
-    textarea { width: 100%; min-height: 110px; padding: 13px; border: 1px solid #ccd4e0; border-radius: 12px; font: inherit; resize: vertical; }
-    button { width: 100%; margin-top: 14px; padding: 14px; border: 0; border-radius: 12px; background: #2459a6; color: white; font-size: 16px; }
-    #status { margin-top: 15px; font-size: 14px; color: #26734d; }
-  </style>
-</head>
-<body>
-  <main class="app">
-    <h1>Моё обучение</h1>
-    <p>Первый технический прототип приложения.</p>
-    <h3>Проверка сохранения данных</h3>
-    <p>Напиши что-нибудь в поле и нажми «Сохранить».</p>
-    <textarea id="notes" placeholder="Например: мой первый сохранённый материал..."></textarea>
-    <button onclick="saveData()">Сохранить</button>
-    <div id="status">Данные ещё не сохранены.</div>
-  </main>
-  <script>
-    const field = document.getElementById("notes");
-    const status = document.getElementById("status");
-    function saveData() {
-      try {
-        localStorage.setItem("learning_notes", field.value);
-        status.textContent = "Данные сохранены на устройстве.";
-      } catch (error) {
-        status.textContent = "Не удалось сохранить данные.";
-      }
-    }
-    field.value = localStorage.getItem("learning_notes") || "";
-  </script>
-</body>
-</html>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17243a"><meta name="description" content="Технический прототип обучающего приложения">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png">
+<title>Моё обучение</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:22px;background:#f1f4f9;color:#17243a;font-family:Arial,sans-serif}
+.app{max-width:500px;margin:25px auto;padding:24px;background:white;border-radius:20px;box-shadow:0 5px 25px #0001}
+p{line-height:1.5;color:#596579}textarea{width:100%;min-height:110px;padding:13px;border:1px solid #ccd4e0;border-radius:12px;font:inherit}
+button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:#2459a6;color:white;font-size:16px}
+#status{margin-top:15px;font-size:14px;color:#26734d}.hint{padding:10px 12px;border-radius:10px;background:#eef4ff;color:#31527f;font-size:13px}
+</style></head><body><main class="app">
+<h1>Моё обучение</h1><p>Первый технический прототип приложения.</p>
+<div class="hint" id="network">Проверяем подключение…</div>
+<h3>Проверка сохранения данных</h3><p>Напиши что-нибудь в поле и нажми «Сохранить».</p>
+<textarea id="notes" placeholder="Например: мой первый сохранённый материал..."></textarea>
+<button id="save">Сохранить</button><div id="status">Данные ещё не сохранены.</div>
+</main><script>
+const field=document.getElementById("notes"),status=document.getElementById("status"),network=document.getElementById("network");
+function updateNetwork(){network.textContent=navigator.onLine?"Подключение к интернету есть.":"Нет интернета. Если страница открылась, кеширование работает."}
+window.addEventListener("online",updateNetwork);window.addEventListener("offline",updateNetwork);updateNetwork();
+document.getElementById("save").addEventListener("click",()=>{try{localStorage.setItem("learning_notes",field.value);status.textContent="Данные сохранены на устройстве."}catch(e){status.textContent="Не удалось сохранить данные."}});
+field.value=localStorage.getItem("learning_notes")||"";
+if("serviceWorker"in navigator&&location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error))}
+</script></body></html>
